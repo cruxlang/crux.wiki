@@ -61,8 +61,8 @@ f x y z
 
 Type names must start with an uppercase letter.  Type variable names must start with a lowercase letter.
 
-```haskell
-data Maybe a {
+```rust
+enum Maybe a {
     Nothing;
     Just a;
 }
@@ -72,7 +72,7 @@ data Maybe a {
 
 `:` preceeds type annotations.
 
-```haskell
+```rust
 struct Point {
     x : Int;
     y : Int;
@@ -81,9 +81,41 @@ struct Point {
 
 Types and values live in different namespaces.
 
-```haskell
+```rust
 struct Envelope payload body {
     payload : payload;
     body : body;
+}
+```
+
+## Pattern matching
+
+```rust
+match some expr {
+    None => thing;
+    Some p => other_thing p;
+}
+```
+
+## Conditionals
+
+```rust
+if something {
+    stuff;
+} else {
+    other_stuff;
+}
+```
+
+Is sugar for
+
+```rust
+match something {
+    true => {
+        stuff;
+    }
+    false => {
+        other_stuff;
+    }
 }
 ```

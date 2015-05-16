@@ -62,7 +62,7 @@ f x y z
 Type names must start with an uppercase letter.  Type variable names must start with a lowercase letter.
 
 ```rust
-enum Maybe a {
+data Maybe a {
     Nothing;
     Just a;
 }

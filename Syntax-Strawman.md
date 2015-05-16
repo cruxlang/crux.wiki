@@ -113,9 +113,9 @@ Is sugar for
 match something {
     true => {
         stuff;
-    }
+    };
     false => {
         other_stuff;
-    }
+    };
 }
 ```

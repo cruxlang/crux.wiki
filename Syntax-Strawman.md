@@ -57,6 +57,12 @@ Function application is as in OCaml and Haskell.  Separate the function from its
 f x y z
 ```
 
+The semicolon operator can be used to discard the result of the left-side expression.
+
+```ocaml
+f (let x = 22 ; x)
+```
+
 ## Sums
 
 Type names must start with an uppercase letter.  Type variable names must start with a lowercase letter.

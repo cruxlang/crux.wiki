@@ -57,7 +57,11 @@ Function application is as in OCaml and Haskell.  Separate the function from its
 f x y z
 ```
 
-The semicolon operator can be used to discard the result of the left-side expression.
+### Let expressions
+
+`let` is an expression which introduces a symbol for the rest of the current block.  Its own value is that of the bound symbol.
+
+If you want an expression-local definition, use parens and the semicolon operator.
 
 ```ocaml
 f (let x = 22 ; x)

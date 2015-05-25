@@ -129,3 +129,18 @@ match something {
     };
 }
 ```
+
+# Monads
+
+I hope I get a chance to implement this someday, because I think it's atypically clever.
+
+Introduce a new syntactic form `let pattern = do expr;` which mechanically desugars to
+```c
+bind expr (fun pattern { /* rest of block goes here */ })
+```
+Where `bind` is monadic bind.
+
+The strength of this form is that it's a very small, extremely simple little syntax feature that permits most of the cool Haskell stuff to be written cleanly:
+* Async programming a la `async`/`await` in C#/Dart/etc
+* Error propagation via `Maybe` or `Either`
+* Parsers

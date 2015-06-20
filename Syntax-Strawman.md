@@ -9,7 +9,7 @@ Traditions are to be ignored if and only if there is benefit to doing so.
 
 # Strawmen
 
-## Whitespace
+## Whitespace (unimplemented, and maybe a terrible idea!)
 
 * `{` is equivalent to indenting.
 * `}` is equivalent to unindenting.

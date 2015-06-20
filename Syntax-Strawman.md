@@ -133,7 +133,7 @@ match something {
 
 ## Objects
 
-JS has objects and thus Crux absolutely must be able to get, set, and call methods on objects.
+JS has objects and thus Crux absolutely must be able to access properties and methods of objects.
 
 Complication: Type-directed name dispatch and type inference do not play particularly nicely with one another.
 

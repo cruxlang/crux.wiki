@@ -129,6 +129,15 @@ match something {
     };
 }
 ```
+# Hard Stuff
+
+## Objects
+
+JS has objects and thus Crux absolutely must be able to get, set, and call methods on objects.
+
+Complication: Type-directed name dispatch and type inference do not play particularly nicely with one another.
+
+Possible solution: OCaml-style row polymorphism.
 
 # Monads
 

@@ -11,9 +11,8 @@ Traditions are to be ignored if and only if there is benefit to doing so.
 
 ## Whitespace (unimplemented, and maybe a terrible idea!)
 
-* `{` is equivalent to indenting.
-* `}` is equivalent to unindenting.
-* `;` is equivalent to a newline.
+* Constructs requiring a block may express that block either by writing a `{` or a `:` followed by a newline and an indent.  These are equivalent.
+* If at any time, the innermost block was created by indenting and not `{`, `(`, or `[`, a newline will be treated identically to a semicolon.
 
 ## Comments
 

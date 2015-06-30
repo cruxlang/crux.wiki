@@ -7,6 +7,8 @@ Whitespace sensitivity is ok, but there should be a way to opt out eg to simplif
 
 Traditions are to be ignored if and only if there is benefit to doing so.
 
+No ornery features that introduce lots of dissonant corner cases. (eg TDNR)
+
 # Strawmen
 
 ## Whitespace (unimplemented, and maybe a terrible idea!)

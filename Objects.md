@@ -46,16 +46,3 @@ print (distance point_one named_point_two);
 ```
 
 In this example, the `distance` function can accept either point, because both are compatible with the type `{x:Number; y:Number;}`.
-
-You can take the union of an object type by embedding it in another object type
-
-```
-type Point2 = { x:Number; y:Number; };
-type Point3 = { Point2; z:Number; };
-```
-
-You can combine as many objects as you wish, as long as you don't wind up with the same name having more than one type.
-
-```
-type Point4 = { Point2; Point3; w:Number; } // OK.  Point2 and Point3 have compatible 'x' and 'y' fields.
-```

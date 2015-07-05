@@ -146,33 +146,9 @@ JS has objects and thus Crux absolutely must be able to access properties and me
 
 Complication: Type-directed name dispatch and type inference do not play particularly nicely with one another.
 
-### Row Polymorphism
+### Objects
 
-Crux admits the introduction of an interface type:
-
-```
-interface Point {
-    x : Number;
-    y : Number;
-}
-```
-
-And a `JSMethod` type.  This type is parameterized across a tuple and a type: the arguments and return type
-
-```
-interface JQuery {
-    find : JSMethod (String,) JQuery // JS method taking a single string and returning a JQuery
-}
-```
-
-Interfaces can optionally be "open", which indicates that instances of the type may have additional properties.
-
-```
-interface DOMElement {
-    querySelector : JSMethod (String,) DOMElement;
-    ...
-}
-```
+[Go here!](https://github.com/andyfriesen/Crux/wiki/Objects)
 
 # Monads
 

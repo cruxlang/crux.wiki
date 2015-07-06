@@ -8,10 +8,12 @@ Object types are enclosed in curly braces.
 
 ```
 type Point = {
-    x : Number;
-    y : Number;
+    x : Number,
+    y : Number,
 };
 ```
+
+(the final comma is optional)
 
 The `.` operator is used to access a property of an object.
 
@@ -21,22 +23,22 @@ let length = fun point {
 };
 ```
 
-Objects can be created with almost the same syntax you see in JS:
+Objects can be created with the same syntax you see in JS:
 
 ```
 let mypoint = {
-    x : 5;
-    y : 2;
+    x : 5,
+    y : 2,
 };
 ```
-(FIXME: This is grammatically problematic with blocks.  If we added goto labels, we'd be in big trouble)
-(FIXME: should we bow to tradition and use commas here?)
+
+Again, the final comma is optional.
 
 Row-polymorphism says that a function is typed according to its fields and their types.  The following is thus valid:
 
 ```
-let point_one = { x : 5; y : 2; };
-let named_point_two = { name : "The best point"; x : 9; y : 3; };
+let point_one = { x : 5, y : 2 };
+let named_point_two = { name : "The best point", x : 9, y : 3 };
 let distance = fun p1 p2 {
     let dx = p1.x - p2.x;
     let dy = p1.y - p2.y;
@@ -45,4 +47,4 @@ let distance = fun p1 p2 {
 print (distance point_one named_point_two);
 ```
 
-In this example, the `distance` function can accept either point, because both are compatible with the type `{x:Number; y:Number;}`.
+In this example, the `distance` function can accept either point, because both are compatible with the type `{x:Number, y:Number}`.

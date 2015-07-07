@@ -24,3 +24,16 @@ let b = add 7;
 Now we know that `add` has been generated as a two-argument JS function, and we also know that `b` is a partial application.  We can thus generate the code `(function (y) { return add(7, y); })` for `b`.
 
 ## Hard: Oversaturation
+
+```
+data Operation = { Add; Subtract; };
+let compute = fun op {
+    match op {
+        Add => fun x y { x + y; };
+        Subtract => fun x y { x - y; };
+    }
+};
+let result = compute Add 2 4;
+```
+
+The signature of `compute` is `Operation -> Number -> Number -> Number`, but the `fun` block only accepts a single argument.  The function then conditionally returns another function.  As a result, the call to `result` has "too many" arguments.

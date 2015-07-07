@@ -37,3 +37,19 @@ let result = compute Add 2 4;
 ```
 
 The signature of `compute` is `Operation -> Number -> Number -> Number`, but the `fun` block only accepts a single argument.  The function then conditionally returns another function.  As a result, the call to `result` has "too many" arguments.
+
+I think what we must do is for `compute` to generate as a 3-arity function along the lines of
+
+```js
+function compute(op, _1, _2) {
+    if (op[0] == 'Add') {
+        return (function (x, y) { return x + y; })(_1, _2);
+    } else if (op[0] == 'Subtract') {
+        return (function (x, y) { return x - y; })(_1, _2);
+    }
+}
+```
+
+Basically, we generate a 3-arity function that immediately calls into the anonymous functions returned in the original code.
+
+This does mean we'll pay a bit of a performance hit if `compute` is routinely partially applied. :(

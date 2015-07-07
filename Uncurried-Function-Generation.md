@@ -1,0 +1,26 @@
+It would be nice if Crux generated uncurried functions.  JavaScript VMs handle them much more smoothly and they read more nicely.
+
+This is tricky.
+
+## Super easy: Saturation
+
+A saturated call is a function call that passes exactly the right number of arguments.  eg
+
+```
+let add = fun x y { x + y; };
+let ten = add 7 3;
+```
+
+It's easy to see that `add` has type `Number -> Number -> Number` and that the application passes exactly the right number of arguments.  We can thus directly generate the desired JS function call `add(7, 3)`.
+
+## Easy: Undersaturation
+
+Consider this code
+```
+let add = fun x y { x + y; };
+let b = add 7;
+```
+
+Now we know that `add` has been generated as a two-argument JS function, and we also know that `b` is a partial application.  We can thus generate the code `(function (y) { return add(7, y); })` for `b`.
+
+## Hard: Oversaturation

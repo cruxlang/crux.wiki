@@ -16,7 +16,7 @@ No ornery features that introduce lots of dissonant corner cases. (eg TDNR)
 * Constructs requiring a block may express that block either by writing a `{` or a `:` followed by a newline and an indent.  These are equivalent.
 * If at any time, the innermost block was created by indenting and not `{`, `(`, or `[`, a newline will be treated identically to a semicolon.
 
-## Comments
+## Comments (unimplemented)
 
 Use `//` and `/*`.  There's no benefit to deviating from C++.
 
@@ -26,7 +26,7 @@ Use `//` and `/*`.  There's no benefit to deviating from C++.
 let x = 22;
 ```
 
-### Mutable Values
+### Mutable Values (unimplemented)
 
 ```ocaml
 let mutable x = 22;
@@ -35,34 +35,40 @@ let mutable x = 22;
 ## Defining functions
 
 ```ocaml
-let pythagoras = fun x y {
+let pythagoras = fun(x, y) {
     sqrt (x * x + y * y);
 };
 ```
 
-### Nullary functions
-
-Nullary functions technically do not exist.  Pass "unit"
+There is also shorthand:
 
 ```ocaml
-let fire_missles = fun () {
+fun pythagoras(x, y) {
+    sqrt(x * x + y * y);
+}
+```
+
+### Nullary functions
+
+```ocaml
+fun fire_missles() {
    ...
 };
 ```
 
 ## Expressions
 
-Function application is as in OCaml and Haskell.  Separate the function from its arguments by a space.
+Function application is as in C and friends.
 
 ```ocaml
-f x y z
+f(x, y, z)
 ```
 
 ### Let expressions
 
 `let` is an expression which introduces a symbol for the rest of the current block.  Its own value is that of the bound symbol.
 
-If you want an expression-local definition, use parens and the semicolon operator.
+If you want an expression-local definition, you can use parens and the semicolon operator.
 
 ```ocaml
 f (let x = 22 ; x)
@@ -79,30 +85,36 @@ data Maybe a {
 }
 ```
 
+## Type aliases (unimplemented)
+
+```haskell
+type Distance = Number
+```
+
 ## Records
 
-`:` preceeds type annotations.
+Crux records are row-polymorphic bags of typed fields.  Crux record types are written as `name:Type` pairs within curly braces.
 
 ```rust
-struct Point {
-    x : Int;
-    y : Int;
+type Point = {
+    x : Number,
+    y : Number
 }
 ```
 
 Types and values live in different namespaces.
 
 ```rust
-struct Envelope payload body {
-    payload : payload;
-    body : body;
+type Envelope payload body = {
+    payload : payload,
+    body : body
 }
 ```
 
 ## Pattern matching
 
 ```rust
-match some expr {
+match some(expr) {
     None => thing;
     Some p => other_thing p;
 }
@@ -118,19 +130,7 @@ if something {
 }
 ```
 
-Is sugar for
-
-```rust
-match something {
-    true => {
-        stuff;
-    };
-    false => {
-        other_stuff;
-    };
-}
-```
-# Tuples
+# Tuples (unimplemented)
 
 ```
 let v = (5, "Hello")     // value of type (Number, String)
@@ -140,17 +140,11 @@ let x = () // unit is the empty tuple.  Its type is also written ()
 
 # Hard Stuff
 
-## Objects
-
-JS has objects and thus Crux absolutely must be able to access properties and methods of objects.
-
-Complication: Type-directed name dispatch and type inference do not play particularly nicely with one another.
-
 ### Objects
 
 [Go here!](https://github.com/andyfriesen/Crux/wiki/Objects)
 
-# Monads
+# Monads (unimplemented)
 
 I hope I get a chance to implement this someday, because I think it's atypically clever.
 

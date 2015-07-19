@@ -1,13 +1,21 @@
 
 # Guiding Principles
 
-When a human mistakenly writes incorrect code, it should be a compile error.  It should not be a valid program.
+Marriage between rock-solid PL ideas and familiar, accessible syntax.
+
+Offer extreme expressive power in a simple, accessable package.
+
+No questionable features that introduce bugs at the cost of "looking nicer". (eg CoffeeScript's absurd whitespace rules)  Pretty-looking code is important, but precision is crucial.
+
+Compile to fast, small, and readable JS.
+
+When a human mistakenly writes incorrect code, it should be a compile error.  It should not be a valid program.  Avoid situations where common human errors produce well-formed but incorrect code.
 
 Whitespace sensitivity is ok, but there should be a way to opt out eg to simplify machine-generated code.
 
 Traditions are to be ignored if and only if there is benefit to doing so.
 
-No ornery features that introduce lots of dissonant corner cases. (eg TDNR)
+No ornery features that introduce lots of dissonant corner cases, even if "everyone else does that." (eg TDNR)
 
 # Strawmen
 

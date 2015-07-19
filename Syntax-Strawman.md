@@ -45,7 +45,7 @@ There is also shorthand:
 ```ocaml
 fun pythagoras(x, y) {
     sqrt(x * x + y * y);
-}
+};
 ```
 
 ### Nullary functions
@@ -61,7 +61,7 @@ fun fire_missles() {
 Function application is as in C and friends.
 
 ```ocaml
-f(x, y, z)
+f(x, y, z);
 ```
 
 ### Let expressions
@@ -71,7 +71,7 @@ f(x, y, z)
 If you want an expression-local definition, you can use parens and the semicolon operator.
 
 ```ocaml
-f (let x = 22 ; x)
+f (let x = 22 ; x);
 ```
 
 ## Sums
@@ -82,13 +82,13 @@ Type names must start with an uppercase letter.  Type variable names must start 
 data Maybe a {
     Nothing;
     Just a;
-}
+};
 ```
 
 ## Type aliases (unimplemented)
 
 ```haskell
-type Distance = Number
+type Distance = Number;
 ```
 
 ## Records
@@ -99,7 +99,7 @@ Crux records are row-polymorphic bags of typed fields.  Crux record types are wr
 type Point = {
     x : Number,
     y : Number
-}
+};
 ```
 
 Types and values live in different namespaces.
@@ -108,7 +108,7 @@ Types and values live in different namespaces.
 type Envelope payload body = {
     payload : payload,
     body : body
-}
+};
 ```
 
 ## Pattern matching
@@ -117,30 +117,37 @@ type Envelope payload body = {
 match some(expr) {
     None => thing;
     Some p => other_thing p;
-}
+};
 ```
 
-## Conditionals
+## Conditionals (unimplemented)
 
 ```rust
 if something {
     stuff;
 } else {
     other_stuff;
+};
+```
+
+## Loops (unimplemented)
+
+```rust
+while something {
+    stuff;
 }
 ```
 
 # Tuples (unimplemented)
 
 ```
-let v = (5, "Hello")     // value of type (Number, String)
-let w = (5,) // Value of type (Number,)
-let x = () // unit is the empty tuple.  Its type is also written ()
+let v = (5, "Hello");     // value of type (Number, String)
+let w = (5,); // Value of type (Number,)
 ```
 
 # Hard Stuff
 
-### Objects
+## Objects
 
 [Go here!](https://github.com/andyfriesen/Crux/wiki/Objects)
 

@@ -18,8 +18,8 @@ type Point = {
 The `.` operator is used to access a property of an object.
 
 ```
-let length = fun point {
-    sqrt (point.x * point.x + point.y + point.y);
+fun length(point) {
+    sqrt(point.x * point.x + point.y + point.y);
 };
 ```
 
@@ -39,12 +39,12 @@ Row-polymorphism says that a function is typed according to its fields and their
 ```
 let point_one = { x : 5, y : 2 };
 let named_point_two = { name : "The best point", x : 9, y : 3 };
-let distance = fun p1 p2 {
+fun distance(p1, p2) {
     let dx = p1.x - p2.x;
     let dy = p1.y - p2.y;
-    sqrt (dx * dx + dy * dy);
+    sqrt(dx * dx + dy * dy);
 };
-print (distance point_one named_point_two);
+print(distance(point_one named_point_two));
 ```
 
 In this example, the `distance` function can accept either point, because both are compatible with the type `{x:Number, y:Number}`.

@@ -1,3 +1,5 @@
+# Obsolete.  Crux no longer curries functions.  This is left here for historical reference only.
+
 It would be nice if Crux generated uncurried functions.  JavaScript VMs handle them much more smoothly and they read more nicely.
 
 This is tricky.

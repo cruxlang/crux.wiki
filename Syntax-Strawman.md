@@ -157,7 +157,7 @@ let w = (5,); // Value of type (Number,)
 
 ## Objects
 
-[Go here!](https://github.com/andyfriesen/Crux/wiki/Objects)
+[Go here!](https://github.com/andyfriesen/Crux/blob/master/design/objects.md)
 
 # Monads (unimplemented)
 

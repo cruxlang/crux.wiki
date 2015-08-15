@@ -1,32 +1,20 @@
-
 # Guiding Principles
 
-Marriage between rock-solid PL ideas and familiar, accessible syntax.
+Reject ideas that make particular use cases slightly more convenient at the cost of increasing overall complexity. eg Type-Directed Name Resolution, implicit type coersions, OO.
 
-Offer extreme expressive power in a simple, accessable package.
-
-No questionable features that introduce bugs at the cost of "looking nicer". (eg CoffeeScript's absurd whitespace rules)  Pretty-looking code is important, but precision is crucial.
+Typed FP is brilliant.
 
 Compile to fast, small, and readable JS.
 
 When a human mistakenly writes incorrect code, it should be a compile error.  It should not be a valid program.  Avoid situations where common human errors produce well-formed but incorrect code.
 
-Whitespace sensitivity is ok, but there should be a way to opt out eg to simplify machine-generated code.
-
 Traditions are to be ignored if and only if there is benefit to doing so.
-
-No ornery features that introduce lots of dissonant corner cases, even if "everyone else does that." (eg TDNR)
 
 # Strawmen
 
-## Whitespace (unimplemented, and maybe a terrible idea!)
-
-* Constructs requiring a block may express that block either by writing a `{` or a `:` followed by a newline and an indent.  These are equivalent.
-* If at any time, the innermost block was created by indenting and not `{`, `(`, or `[`, a newline will be treated identically to a semicolon.
-
 ## Comments (unimplemented)
 
-Use `//` and `/*`.  There's no benefit to deviating from C++.
+Use `//` and `/*`.  Same as C++.
 
 ## Binding Values
 
@@ -40,15 +28,7 @@ let x = 22;
 let mutable x = 22;
 ```
 
-## Defining functions
-
-```ocaml
-let pythagoras = fun(x, y) {
-    sqrt (x * x + y * y);
-};
-```
-
-There is also shorthand:
+## Functions
 
 ```ocaml
 fun pythagoras(x, y) {
@@ -56,11 +36,11 @@ fun pythagoras(x, y) {
 };
 ```
 
-### Nullary functions
+Anonymous functions are also available:
 
 ```ocaml
-fun fire_missles() {
-   ...
+let pythagoras = fun(x, y) {
+    sqrt (x * x + y * y);
 };
 ```
 
@@ -72,11 +52,15 @@ Function application is as in C and friends.
 f(x, y, z);
 ```
 
-### Let expressions
+### Expressions
 
-`let` is an expression which introduces a symbol for the rest of the current block.  Its own value is that of the bound symbol.
+Crux does not have "statements."  Everything is an expression.
 
-If you want an expression-local definition, you can use parens and the semicolon operator.
+### `let` Expressions
+
+`let` is an expression which introduces a symbol for the rest of the current block.  Its own value is `Unit`.
+
+In the unusual situation that you want an expression-local definition, you can use parens and the semicolon operator.
 
 ```ocaml
 f (let x = 22 ; x);
@@ -84,7 +68,7 @@ f (let x = 22 ; x);
 
 ## Sums
 
-Type names must start with an uppercase letter.  Type variable names must start with a lowercase letter.
+Type names must start with an uppercase letter.  Type variable names must start with a lowercase letter.  Type variables are separated from type names via simple whitespace.
 
 ```rust
 data Maybe a {
@@ -128,7 +112,7 @@ match some(expr) {
 };
 ```
 
-## Conditionals (unimplemented)
+## Conditionals
 
 ```rust
 if something {

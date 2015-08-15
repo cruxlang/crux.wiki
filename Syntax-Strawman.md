@@ -103,7 +103,7 @@ data Maybe a {
 };
 ```
 
-## Type aliases (unimplemented)
+## Type aliases
 
 ```haskell
 type Distance = Number;

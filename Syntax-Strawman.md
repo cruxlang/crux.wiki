@@ -66,9 +66,17 @@ f(x, y, z);
 
 Crux does not have "statements."  Everything is an expression.
 
+Crux applies global type inference to all expressions.
+
 ### `let` Expressions
 
 `let` is an expression which introduces a symbol for the rest of the current block.  Its own value is `Unit`.
+
+You can ascribe a type annotation to the symbol created with a `let` binding.  This is not a cast.  It is more like an extra constraint placed upon the type solver.  Type checking will fail if this extra constraint is inconsistent with normal type inference.
+
+```
+let pi : Number = 3.141592;
+```
 
 In the unusual situation that you want an expression-local definition, you can use parens and the semicolon operator.
 

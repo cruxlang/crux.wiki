@@ -30,9 +30,19 @@ let mutable x = 22;
 
 ## Functions
 
+The last expression in a function is automatically the return result.
+
 ```ocaml
 fun pythagoras(x, y) {
     sqrt(x * x + y * y);
+};
+```
+
+A `return` expression is also available.  It works like you expect.
+
+```ocaml
+fun id(b) {
+    return b;
 };
 ```
 
@@ -65,6 +75,14 @@ In the unusual situation that you want an expression-local definition, you can u
 ```ocaml
 f (let x = 22 ; x);
 ```
+
+### `if` Expressions
+
+```
+if some_bool then true_val else false_val;
+```
+
+`if` is an expression, so it can be used where you'd use a ternary in C-like languages.
 
 ## Sums
 

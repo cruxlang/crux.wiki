@@ -12,7 +12,7 @@ Traditions are to be ignored if and only if there is benefit to doing so.
 
 # Strawmen
 
-## Comments (unimplemented)
+## Comments
 
 Use `//` and `/*`.  Same as C++.
 

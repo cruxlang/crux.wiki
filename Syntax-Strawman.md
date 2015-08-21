@@ -10,8 +10,6 @@ When a human mistakenly writes incorrect code, it should be a compile error.  It
 
 Traditions are to be ignored if and only if there is benefit to doing so.
 
-# Strawmen
-
 ## Comments
 
 Use `//` and `/*`.  Same as C++.
@@ -105,8 +103,16 @@ data Maybe a {
 
 ## Type aliases
 
-```haskell
+```
 type Distance = Number;
+```
+
+Type aliases can themselves have type parameters
+
+```
+type Promise a b = {
+    resolve: ((a) -> ()) -> ()
+};
 ```
 
 ## Records

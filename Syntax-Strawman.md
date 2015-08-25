@@ -20,7 +20,7 @@ Use `//` and `/*`.  Same as C++.
 let x = 22;
 ```
 
-### Mutable Values (unimplemented)
+### Mutable Values
 
 ```ocaml
 let mutable x = 22;

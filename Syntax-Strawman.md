@@ -154,7 +154,7 @@ if something {
 };
 ```
 
-## Loops (unimplemented)
+## Loops
 
 ```rust
 while something {

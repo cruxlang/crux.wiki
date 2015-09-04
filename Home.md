@@ -1,1 +1,1 @@
-Welcome to the Crux wiki!
+Welcome to the Sneak wiki! (Sneaki?)

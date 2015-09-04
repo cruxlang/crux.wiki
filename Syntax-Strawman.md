@@ -62,9 +62,9 @@ f(x, y, z);
 
 ### Expressions
 
-Crux does not have "statements."  Everything is an expression.
+Sneak does not have "statements."  Everything is an expression.
 
-Crux applies global type inference to all expressions.
+Sneak applies global type inference to all expressions.
 
 ### `let` Expressions
 
@@ -117,7 +117,7 @@ type Promise a b = {
 
 ## Records
 
-Crux records are row-polymorphic bags of typed fields.  Crux record types are written as `name:Type` pairs within curly braces.
+Sneak records are row-polymorphic bags of typed fields.  Sneak record types are written as `name:Type` pairs within curly braces.
 
 ```rust
 type Point = {
@@ -173,7 +173,7 @@ let w = (5,); // Value of type (Number,)
 
 ## Objects
 
-[Go here!](https://github.com/andyfriesen/Crux/blob/master/design/objects.md)
+[Go here!](https://github.com/andyfriesen/sneak/blob/master/design/objects.md)
 
 # Monads (unimplemented)
 

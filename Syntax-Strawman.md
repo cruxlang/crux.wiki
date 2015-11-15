@@ -1,6 +1,6 @@
 # Guiding Principles
 
-Reject ideas that make particular use cases slightly more convenient at the cost of increasing overall complexity. eg Type-Directed Name Resolution, implicit type coersions, OO.
+Reject ideas that make particular use cases slightly more convenient at the cost of increasing overall complexity. eg complex Type-Directed Name Resolution, implicit type coersions, implementation inheritance.
 
 Typed FP is brilliant.
 
@@ -48,7 +48,7 @@ Anonymous functions are also available:
 
 ```ocaml
 let pythagoras = fun(x, y) {
-    sqrt (x * x + y * y);
+    sqrt(x * x + y * y);
 };
 ```
 
@@ -62,9 +62,9 @@ f(x, y, z);
 
 ### Expressions
 
-Sneak does not have "statements."  Everything is an expression.
+Crux does not have "statements."  Everything is an expression.
 
-Sneak applies global type inference to all expressions.
+Crux applies global type inference to all expressions.
 
 ### `let` Expressions
 
@@ -79,13 +79,21 @@ let pi : Number = 3.141592;
 In the unusual situation that you want an expression-local definition, you can use parens and the semicolon operator.
 
 ```ocaml
-f (let x = 22 ; x);
+f(let x = 22 ; x);
 ```
 
 ### `if` Expressions
 
 ```
 if some_bool then true_val else false_val;
+```
+or
+```
+if b { t }
+```
+or
+```
+if b { t } else { f }
 ```
 
 `if` is an expression, so it can be used where you'd use a ternary in C-like languages.
@@ -117,7 +125,7 @@ type Promise a b = {
 
 ## Records
 
-Sneak records are row-polymorphic bags of typed fields.  Sneak record types are written as `name:Type` pairs within curly braces.
+Crux records are row-polymorphic bags of typed fields.  Crux record types are written as `name:Type` pairs within curly braces.
 
 ```rust
 type Point = {
@@ -144,16 +152,6 @@ match some(expr) {
 };
 ```
 
-## Conditionals
-
-```rust
-if something {
-    stuff;
-} else {
-    other_stuff;
-};
-```
-
 ## Loops
 
 ```rust
@@ -173,7 +171,7 @@ let w = (5,); // Value of type (Number,)
 
 ## Objects
 
-[Go here!](https://github.com/andyfriesen/sneak/blob/master/design/objects.md)
+[Go here!](https://github.com/andyfriesen/crux/blob/master/design/objects.md)
 
 # Monads (unimplemented)
 

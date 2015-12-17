@@ -1,18 +1,18 @@
 # Guiding Principles
 
-Reject ideas that make particular use cases slightly more convenient at the cost of increasing overall complexity. eg complex Type-Directed Name Resolution, implicit type coersions, implementation inheritance.
+Reject ideas that make particular use cases slightly more convenient at the cost of increasing overall complexity. eg implicit type coercion, implementation inheritance.
 
 Typed FP is brilliant.
 
 Compile to fast, small, and readable JS.
 
-When a human mistakenly writes incorrect code, it should be a compile error.  It should not be a valid program.  Avoid situations where common human errors produce well-formed but incorrect code.
+Errors made by programmers should result in failed compiles instead of programs that run but misbehave.
 
-Traditions are to be ignored if and only if there is benefit to doing so.
+Crux's biggest contribution to the state of the art is the blending of old, good CS ideas with modern programmer culture.  We aim to follow conventions set by other languages and tools unless doing so would compromise the underlying semantics.
 
 ## Comments
 
-Use `//` and `/*`.  Same as C++.
+Use `//` and `/* */`.  Same as C++.
 
 ## Binding Values
 
@@ -102,7 +102,7 @@ if b { t } else { f }
 
 Type names must start with an uppercase letter.  Type variable names must start with a lowercase letter.  Type variables are separated from type names via simple whitespace.
 
-```rust
+```
 data Maybe a {
     Nothing;
     Just a;
@@ -136,7 +136,7 @@ type Point = {
 
 Types and values live in different namespaces.
 
-```rust
+```
 type Envelope payload body = {
     payload : payload,
     body : body
@@ -145,7 +145,7 @@ type Envelope payload body = {
 
 ## Pattern matching
 
-```rust
+```
 match some(expr) {
     None => thing;
     Some p => other_thing p;
@@ -154,7 +154,7 @@ match some(expr) {
 
 ## Loops
 
-```rust
+```
 while something {
     stuff;
 }
@@ -178,12 +178,12 @@ let w = (5,); // Value of type (Number,)
 I hope I get a chance to implement this someday, because I think it's atypically clever.
 
 Introduce a new syntactic form `let pattern = do expr;` which mechanically desugars to
-```c
-bind expr (fun pattern { /* rest of block goes here */ })
+```
+bind(expr, (fun pattern { /* rest of block goes here */ }));
 ```
 Where `bind` is monadic bind.
 
-The strength of this form is that it's a very small, extremely simple little syntax feature that permits most of the cool Haskell stuff to be written cleanly:
+The strength of this form is that it's a very small, extremely simple little syntax feature that permits the cool Haskell stuff to be written cleanly:
 * Async programming a la `async`/`await` in C#/Dart/etc
 * Error propagation via `Maybe` or `Either`
 * Parsers
